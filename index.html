@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HERSTORR — Executive Payment Gateway</title>
+    <!-- Premium Futuristic Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Pro Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #030712;
+            --neon-blue: #00d2ff;
+            --royal-blue: #0047ff;
+            --card-surface: rgba(10, 15, 30, 0.7);
+            --border-glow: rgba(0, 210, 255, 0.2);
+            --text-pure: #ffffff;
+            --text-gradient: linear-gradient(135deg, #fff 0%, #7dd3fc 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Space Grotesk', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-pure);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 100x Aesthetic Ambient Background Nodes */
+        .ambient-bg {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 71, 255, 0.15) 0%, rgba(0, 210, 255, 0.05) 50%, transparent 100%);
+            top: -10%;
+            left: 50%;
+            transform: translateX(-50%);
+            filter: blur(80px);
+            z-index: 1;
+            pointer-events: none;
+            animation: pulseGlow 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+            100% { opacity: 1; transform: translateX(-50%) scale(1.15); }
+        }
+
+        /* Premium Container Chassis */
+        .payment-hub {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 440px;
+            background: var(--card-surface);
+            backdrop-filter: blur(25px) saturate(180%);
+            -webkit-backdrop-filter: blur(25px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 36px;
+            padding: 45px 35px 30px 35px; /* Disesuaikan agar pas dengan footer baru */
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8),
+                        inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+
+        /* Dynamic Glowing Top Edge */
+        .payment-hub::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 25%;
+            width: 50%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
+            box-shadow: 0 0 15px var(--neon-blue);
+        }
+
+        /* Executive Branding */
+        .header-chassis {
+            margin-bottom: 40px;
+        }
+
+        .brand-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 36px;
+            font-weight: 900;
+            letter-spacing: 6px;
+            background: linear-gradient(180deg, #ffffff 40%, #93c5fd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 4px 12px rgba(0, 210, 255, 0.2));
+            text-transform: uppercase;
+        }
+
+        .brand-badge {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--neon-blue);
+            background: rgba(0, 210, 255, 0.08);
+            padding: 4px 14px;
+            border-radius: 50px;
+            border: 1px solid rgba(0, 210, 255, 0.2);
+        }
+
+        /* Payment Node Grid */
+        .node-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        /* Ultra-Premium Interactive Card */
+        .payment-node {
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 24px;
+            padding: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .payment-node:hover {
+            background: rgba(0, 71, 255, 0.04);
+            border-color: rgba(0, 210, 255, 0.35);
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4),
+                        0 0 25px rgba(0, 210, 255, 0.1);
+        }
+
+        .node-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* Futuristic Icon Hex / Box */
+        .icon-vault {
+            width: 54px;
+            height: 54px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+            color: #94a3b8;
+            transition: all 0.4s ease;
+        }
+
+        .payment-node:hover .icon-vault {
+            color: var(--neon-blue);
+            background: rgba(0, 210, 255, 0.1);
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.3);
+            transform: rotate(-5deg);
+        }
+
+        .meta-group {
+            text-align: left;
+        }
+
+        .meta-category {
+            font-size: 11px;
+            font-weight: 600;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .meta-title {
+            font-size: 17px;
+            font-weight: 700;
+            margin-top: 2px;
+            color: #e2e8f0;
+            letter-spacing: 0.5px;
+        }
+
+        /* Action Trigger Button */
+        .action-trigger {
+            font-size: 12px;
+            font-weight: 700;
+            color: #94a3b8;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 8px 16px;
+            border-radius: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .payment-node:hover .action-trigger {
+            background: linear-gradient(135deg, var(--royal-blue), var(--neon-blue));
+            color: #fff;
+            border-color: rgba(255,255,255,0.1);
+            box-shadow: 0 8px 20px rgba(0, 71, 255, 0.4);
+        }
+
+        /* Premium Telegram Lounge Footer */
+        .telegram-lounge {
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .tg-capsule {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            background: rgba(38, 165, 228, 0.03);
+            padding: 12px 26px;
+            border-radius: 100px;
+            border: 1px solid rgba(38, 165, 228, 0.15);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .tg-capsule i {
+            color: #38bdf8;
+            font-size: 18px;
+        }
+
+        .tg-capsule:hover {
+            color: #ffffff;
+            border-color: #38bdf8;
+            background: rgba(38, 165, 228, 0.12);
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.25);
+            transform: translateY(-2px) scale(1.03);
+        }
+
+        /* Credits Footer (Kecil & Estetik) */
+        .credits-footer {
+            margin-top: 25px;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            color: rgba(255, 255, 255, 0.2);
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .credits-footer span {
+            color: rgba(0, 210, 255, 0.4);
+        }
+
+        .payment-hub:hover .credits-footer {
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        /* Cinematic Blur Modal Window */
+        .blur-overlay {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(2, 4, 8, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .blur-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .premium-modal-box {
+            background: #090d16;
+            border: 1px solid rgba(0, 210, 255, 0.2);
+            padding: 35px;
+            border-radius: 32px;
+            max-width: 90%;
+            width: 370px;
+            text-align: center;
+            position: relative;
+            transform: scale(0.8) translateY(30px);
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 50px 100px rgba(0,0,0,0.9), 0 0 60px rgba(0, 210, 255, 0.05);
+        }
+
+        .blur-overlay.active .premium-modal-box {
+            transform: scale(1) translateY(0);
+        }
+
+        .premium-modal-box h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 20px;
+            letter-spacing: 2px;
+            margin-bottom: 6px;
+        }
+
+        .premium-modal-box p {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        /* Luxury Gold/Silver Frame for QRIS */
+        .qr-luxury-vault {
+            background: #ffffff;
+            padding: 18px;
+            border-radius: 24px;
+            display: inline-block;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .qr-luxury-vault img {
+            display: block;
+            width: 100%;
+            max-width: 250px;
+            height: auto;
+            border-radius: 12px;
+        }
+
+        .dismiss-trigger {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            color: #fff;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dismiss-trigger:hover {
+            background: #ef4444;
+            border-color: transparent;
+            transform: rotate(90deg);
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+        }
+
+        /* Quantum Notification Toast */
+        .quantum-toast {
+            position: fixed;
+            bottom: 45px;
+            background: linear-gradient(135deg, var(--royal-blue), var(--neon-blue));
+            color: #fff;
+            padding: 16px 32px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            box-shadow: 0 20px 40px rgba(0, 71, 255, 0.35);
+            border: 1px solid rgba(255,255,255,0.1);
+            display: none;
+            z-index: 2000;
+            animation: quantumGateIn 2.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes quantumGateIn {
+            0% { opacity: 0; transform: translateY(30px) scale(0.9); }
+            12% { opacity: 1; transform: translateY(0) scale(1); }
+            88% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-20px) scale(0.9); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Visual Glow Node -->
+    <div class="ambient-bg"></div>
+
+    <div class="payment-hub">
+        <!-- Brand Header Section -->
+        <div class="header-chassis">
+            <h1 class="brand-title">HERSTORR</h1>
+            <span class="brand-badge"><i class="fa-solid fa-shield-halved" style="margin-right: 6px;"></i> Verified Merchant</span>
+        </div>
+
+        <!-- Interactive Node Stack -->
+        <div class="node-stack">
+            
+            <!-- UNIVERSAL QRIS NODE -->
+            <div class="payment-node" onclick="triggerModal(true)">
+                <div class="node-left">
+                    <div class="icon-vault">
+                        <i class="fa-solid fa-qrcode"></i>
+                    </div>
+                    <div class="meta-group">
+                        <span class="meta-category">Instant Scan</span>
+                        <h2 class="meta-title">QRIS All Payment</h2>
+                    </div>
+                </div>
+                <div class="action-trigger">Buka</div>
+            </div>
+
+            <!-- DANA NODE -->
+            <div class="payment-node" onclick="executeQuantumCopy('08562252174', 'DANA')">
+                <div class="node-left">
+                    <div class="icon-vault">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <div class="meta-group">
+                        <span class="meta-category">E-Wallet Transfer</span>
+                        <h2 class="meta-title">DANA Hub</h2>
+                    </div>
+                </div>
+                <div class="action-trigger">Salin</div>
+            </div>
+
+            <!-- GOPAY NODE -->
+            <div class="payment-node" onclick="executeQuantumCopy('08562252174', 'GOPAY')">
+                <div class="node-left">
+                    <div class="icon-vault">
+                        <i class="fa-solid fa-money-bill-transfer"></i>
+                    </div>
+                    <div class="meta-group">
+                        <span class="meta-category">E-Wallet Transfer</span>
+                        <h2 class="meta-title">GOPAY Hub</h2>
+                    </div>
+                </div>
+                <div class="action-trigger">Salin</div>
+            </div>
+
+        </div>
+
+        <!-- Telegram Premium Lounge Footer -->
+        <div class="telegram-lounge">
+            <a href="https://t.me/gantangnya" target="_blank" class="tg-capsule">
+                <i class="fa-brands fa-telegram"></i>
+                <span>Secure Support @gantangnya</span>
+            </a>
+        </div>
+
+        <!-- Small & Aesthetic Powered By Footer -->
+        <div class="credits-footer">
+            Powered by <span>DanzxNotDev18</span>
+        </div>
+    </div>
+
+    <!-- Cinematic Blur QRIS Modal -->
+    <div id="quantumModalOverlay" class="blur-overlay" onclick="dismissModalViaOverlay(event)">
+        <div class="premium-modal-box">
+            <button class="dismiss-trigger" onclick="triggerModal(false)">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3>QRIS GATEWAY</h3>
+            <p>Pindai kode QR untuk menyelesaikan enkripsi pembayaran</p>
+            <div class="qr-luxury-vault">
+                <img src="https://files.catbox.moe/mfhtbi.png" alt="HERSTORR QRIS NETWORK">
+            </div>
+        </div>
+    </div>
+
+    <!-- Quantum Success Toast System -->
+    <div id="quantumToast" class="quantum-toast">Copied to Dashboard</div>
+
+    <script>
+        // Modal Window Engine
+        function triggerModal(isActive) {
+            const overlay = document.getElementById('quantumModalOverlay');
+            if (isActive) {
+                overlay.classList.add('active');
+            } else {
+                overlay.classList.remove('active');
+            }
+        }
+
+        function dismissModalViaOverlay(event) {
+            if (event.target.id === 'quantumModalOverlay') {
+                triggerModal(false);
+            }
+        }
+
+        // Advanced Clipboard Copy Engine with Dynamic Toast Feedback
+        function executeQuantumCopy(targetNumber, GatewayName) {
+            navigator.clipboard.writeText(targetNumber).then(() => {
+                const toast = document.getElementById('quantumToast');
+                toast.innerHTML = `<i class="fa-solid fa-circle-check" style="color: #fff; margin-right: 10px;"></i> Rekening ${GatewayName} Berhasil Disalin!`;
+                
+                // Hot-Reload animation stack
+                toast.style.display = 'none';
+                void toast.offsetWidth; 
+                toast.style.display = 'block';
+
+                setTimeout(() => {
+                    toast.style.display = 'none';
+                }, 2700);
+            }).catch(err => {
+                console.error('Fatal: Gagal melakukan eksekusi salin otomatis.', err);
+            });
+        }
+    </script>
+</body>
+</html>
